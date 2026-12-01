@@ -31,7 +31,7 @@ extern float turn_kD;
 
 extern double drivePID(float input);
 
-//extern void turnHeadingPID(float targetHeading);
+extern void turnHeadingPID(float targetHeading);
 
 extern double turnPID(float targetHeading);
 

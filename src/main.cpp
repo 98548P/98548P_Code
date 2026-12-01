@@ -9,6 +9,7 @@
 #include "odom.h"
 #include "UI.h"
 #include "functions.h"
+#include "Pidbetter.h"
 
 using namespace vex;
 
@@ -69,7 +70,8 @@ void onevent_Controller1ButtonY_pressed_0() {
 }
 
 void onevent_Controller1ButtonX_pressed_0() {
-  driveToPoint(0,30,false);
+ // lookAtPoint(0,30,true);
+ runFullAutoTune();
 }
 
 

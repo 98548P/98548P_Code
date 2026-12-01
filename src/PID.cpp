@@ -14,9 +14,9 @@ float drive_kP = 0.05;
 float drive_kI = 0.00;
 float drive_kD = 00;
    
-float turn_kP = 0.43;
-float turn_kI = 0.005;
-float turn_kD = 0.005;
+float turn_kP = 0.41;
+float turn_kI = 0.00000;
+float turn_kD = 0.000;
 
 float prevDriveError = 0;
 float driveIntegral = 0;
@@ -75,10 +75,8 @@ double drivePID(float input)
 
 double turnPID(float turnAngle) {
   float power, turnPrevError = 0;
-/*
-  if (turnAngle >= 360) turnAngle -= 360;
-  if (turnAngle < 0) turnAngle += 360;
-*/
+
+
   turningError = turnAngle;
 
   turnIntegral += turningError;
@@ -107,7 +105,7 @@ void resetPID(){
   driveIntegral = 0;
 }
 
-/*
+
 void turnToHeading(float targetHeading) {
   float error, prevError, power;
   float integral = 0;
@@ -139,4 +137,3 @@ void turnToHeading(float targetHeading) {
   }
   Drivetrain.stop(brake);
 }
-*/
