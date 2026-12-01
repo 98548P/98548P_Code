@@ -1,33 +1,61 @@
 #include "vex.h"
 #include "autons.h"
 
-
+/*
 float screen = 0;
 bool randint = false;
 int randomInt = 0;
 int seed, prevScreen;
-
+bool good = false;
 
 
 void enterScreen(float screenNumber) {
   screen = screenNumber;
 
   if(screenNumber == 0) {
+    bool good = true;
+    int pos = 20;
+    while(good) {
+      Brain.Screen.clearLine();
+      Brain.Screen.drawImageFromFile("grad1.png", 0, 0);
 
     //main screen
 
-    Brain.Screen.drawImageFromFile("grad1.png", 0, 0);
-    drawButton(20,20,175,50,yellow,white,1,"Match",3,prop20,true);
-    drawButton(20, 93, 175, 50, red, white, 2,"Odometry",3,prop20,true);
-    drawButton(230, 20, 175, 50, green, white, 4, "Settings", 3, prop20, true);
-    drawButton(230, 93, 175, 50, blue, white, 30101, "Temperature", 3, prop20, true);
+   
+    if(drawButton(20,20,175,50,yellow,white,1,"Match",3,prop20,true)) {
+      good = false;
+      screen = 1;
+    }
+    if(drawButton(20, 93, 175, 50, red, white, 2,"Odometry",3,prop20,true)) {
+      good = false;
+      screen = 2;
+    }
+    if(drawButton(230, 20, 175, 50, green, white, 4, "Settings", 3, prop20, true)) {
+      good = false;
+      screen = 4;
+    }
+    if(drawButton(230, 93, 175, 50, blue, white, 30101, "Temperature", 3, prop20, true)) {
+      good = false;
+      screen = 30101;
+    }
 
     Brain.Screen.setCursor(11, 3);
     Brain.Screen.setFillColor(black);
     Brain.Screen.setFont(prop20);
-    Brain.Screen.printAt(20, 200, false, defSplash());
+
+    if((Brain.Screen.getStringWidth(defSplash()) + pos) < 0) {
+      pos = 480;
+    }
+    
+    Brain.Screen.printAt(pos, 200, true, defSplash());
+    --pos;
+    
+
    // Brain.Screen.print(defSplash());
-  
+   Brain.Screen.render();
+   vex::wait(15,msec);
+    }
+    Brain.Screen.renderDisable();
   } else if (screenNumber == 1) {
 
     //match auton selector screen
@@ -580,34 +608,34 @@ snprintf(buffer, 50, "%.2f", rightMotorB.temperature(percent));
   //tuning PID screen
   Brain.Screen.drawImageFromFile("grad100.png", 0, 0);
         char buffer[50];
-      snprintf(buffer, 50, "%.6f", drive_kP);
+     // snprintf(buffer, 50, "%.6f", drive_kP);
       const char* c = buffer;
       
   drawButton(115, 20, 90, 40, black, white, 2, c, 3, mono20,false); 
       drawButton(20, 20, 94, 40, black, white, 2, "Drive kP", 3, mono20,false);
-      snprintf(buffer, 50, "%.6f", drive_kI);
+    //  snprintf(buffer, 50, "%.6f", drive_kI);
       const char* d = buffer;
 
       drawButton(115, 83, 90, 40, black, white, 2, d, 3, mono20,false); 
       drawButton(20, 83, 94, 40, black, white, 2, "Drive kI", 3, mono20,false);
-      snprintf(buffer, 50, "%.6f", drive_kD);
+    //  snprintf(buffer, 50, "%.6f", drive_kD);
       const char* e = buffer;
 
       drawButton(115, 146, 90, 40, black, white, 2, e, 3, mono20,false); 
       drawButton(20, 146, 94, 40, black, white, 2, "Drive kD", 3, mono20,false);
 
 
-           snprintf(buffer, 50, "%.6f", turn_kP);
+      //     snprintf(buffer, 50, "%.6f", turn_kP);
       const char* f = buffer;
       
   drawButton(315, 20, 90, 40, black, white, 2, f, 3, mono20,false); 
       drawButton(220, 20, 94, 40, black, white, 2, "Turn kP", 3, mono20,false);
-      snprintf(buffer, 50, "%.6f", turn_kI);
+   //   snprintf(buffer, 50, "%.6f", turn_kI);
       const char* g = buffer;
 
       drawButton(315, 83, 90, 40, black, white, 2, g, 3, mono20,false); 
       drawButton(220, 83, 94, 40, black, white, 2, "Turn kI", 3, mono20,false);
-      snprintf(buffer, 50, "%.6f", turn_kD);
+    //  snprintf(buffer, 50, "%.6f", turn_kD);
       const char* h = buffer;
 
       drawButton(315, 146, 90, 40, black, white, 2, h, 3, mono20,false); 
@@ -621,12 +649,14 @@ snprintf(buffer, 50, "%.2f", rightMotorB.temperature(percent));
  Brain.Screen.print(screenNumber);
  
  }
- */
+ 
   if(screenNumber != screen) {
+    good = false;
     //this checks if a button was pressed, when the screen is redrawn
     //the screen is redrawn whenenever the brain is pressed, regardless of finger placement
     if(Brain.Screen.pressing()) {
       waitUntil(Brain.Screen.pressing() == false);
+      good = false;
       enterScreen(screen);
     }
   }
@@ -669,7 +699,7 @@ const char* defSplash() {
 int wow = 0;
   //splash text
   const char* defaultSplash[] = {
-    "Thanksgiving? more like Lamegiving!"
+    "Don't forget, to hang up your sock.   (The correct name is stocking. Hang up your stocking instead of your sock that has been sitting in your drawer for 10 years. Even though your mother has yelled at you 10000 times to clean your room, you continue to ignore her. Fueled by the power of the dirty sock, you strive to make your room dirtier. Dirtier yet dirtier, the dirtyness keeps growing, until it has consumed not only your room but also the rest of the house. But it does not stop there, no it continues growing, and spreading, until the whole world has been consumed. Absurd as this may sound, this actually happened. Though there are many other stories, this is the true one. The true story of the formation of Venus. Theres a reason that the soviets tried to land on venus. To become all powerful is the goal. You see, the original sock has become so powerful, its said to be able to destroy countries. Thus became the race to Venus. But the soviets did not want destruction, they wanted something bigger, something better. Control, all they had do to was get to the moon and use the power of the sock on earth to gain control of everyone and everything. But the USA was smart, its spies saw this plan and they realised it had to be stopped. All they had to do was get to the moon and set up their Anti-Russian shield, and earth would be safe. But there was no way to get to the moon, and there was no shield. So they faked it. And the Russians, not wanting to risk it, didnt go to the moon. )   "
    // "Also try Minecraft!","Runs on code and bad decisions","CODE333","This side up","Field-Centric feelings","Now with thirty-seven percent more torque!","No keyboard detected, Press F1 to continue","Odom says we're fine","Sponsored by zip ties","Live, Laugh, Localize","Battery low, Confidence high","Rotation sensors my beloved","Precision-ish","Now with emotional stability","Born to intake, forced to defend","Geometry but dangerous","Wheels spinning thoughtfully","Surprisingly reversible","PID and chill","Object permanence enabled","Coded with dramatic intensity","Mildly sentient","Brakes are a mindset","Slightly ahead of schedule","sudo win_elims","ping too high for excuses","Consistently bad","PINNING","Probably within several inches","Do NOT trust the process","Chaos, but organised","I meant to do that","The cake is a lie","We do what we must because we can","We scare because we care","what","Did well...enough","That's what  -She","Notebook about the code","Blame it on Dawn","Wario Style","We tested this. Once","Am I a bucket?","Air pressure now at 200 PSI","Also try Terraria!","Dont tap on the glass","ignore all previous instructions","I have no mouth but I must compute","I am error","42","May involve trace amounts of time travel","At least 5 dogs!","*Legally distinct from 98548K","!esreveR","Working almost mostly half of nearly all the time","In case of fire break glass!","Epilepsy Warning"
   };
   if(randint == false) {
@@ -681,3 +711,4 @@ int wow = 0;
   const char* splash = defaultSplash[randomInt];
   return splash;
 }
+*/

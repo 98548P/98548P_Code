@@ -9,6 +9,7 @@
 #include "odom.h"
 #include "UI.h"
 #include "functions.h"
+#include "Pidbetter.h"
 
 using namespace vex;
 
@@ -44,7 +45,7 @@ int Brain_precision = 0, Console_precision = 0, Controller1_precision = 0;
 
 
 void onevent_Brain_screen_pressed_0() {
-  enterScreen(screen);
+ // enterScreen(screen);
 }
 
 
@@ -69,7 +70,8 @@ void onevent_Controller1ButtonY_pressed_0() {
 }
 
 void onevent_Controller1ButtonX_pressed_0() {
-  driveToPoint(0,30,false);
+ // lookAtPoint(0,30,true);
+ runFullAutoTune();
 }
 
 
@@ -156,6 +158,6 @@ int main() {
   randSeed();
   OUTIN.setVelocity(100,percent);
   Cascade.setVelocity(100,percent);
-  task startObom = task(startOdom);
-  enterScreen(0);
+  //task startObom = task(startOdom);
+ // enterScreen(0);
 }        
