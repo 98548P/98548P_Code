@@ -14,9 +14,9 @@ float drive_kP = 0.05;
 float drive_kI = 0.00;
 float drive_kD = 00;
    
-float turn_kP = 0.41;
-float turn_kI = 0.00000;
-float turn_kD = 0.000;
+float turn_kP = 0.5535;
+float turn_kI = 0.00851;
+float turn_kD = 2.724;
 
 float prevDriveError = 0;
 float driveIntegral = 0;
