@@ -24,7 +24,7 @@ float driveDerivative = 0.0;
 float turningError = 0;
 float turnIntegral = 0;
 float turnDerivative = 0;
-
+/*
 void resetMotors() {
   leftA.setPosition(0,degrees);
   leftB.setPosition(0,degrees);
@@ -137,3 +137,4 @@ void turnToHeading(float targetHeading) {
   }
   Drivetrain.stop(brake);
 }
+*/

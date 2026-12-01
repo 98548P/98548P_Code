@@ -14,7 +14,7 @@ double robotHeading = 0;
 double forwardOffset = 1.25;  // inches
 double sideOffset = 1;     // inches
 
-
+/*
 double wrapAngle(double angle){
 
   while(angle > M_PI) angle -= 2*M_PI;
@@ -62,36 +62,24 @@ void calculateOdometry(){
       localX = dSide;
 
   }else{
-      /*
-      2 * sin(dHeading / 2);
-      */
+     
       double sinTerm = 2 * sin(dHeading / 2);
-      /*
-      sinTerm * (correctedForward / dHeading)
-      */
+   
       localX = sinTerm * ((dSide / dHeading) - sideOffset);
-/*
-sinTerm * (correctedSide / dHeading);
-*/
+
       localY = sinTerm * ((dForward / dHeading) - forwardOffset);
   }
   
 
   // Rotate to field frame
-/*
-robotHeading - (dHeading/2);
-*/
+
   double avgHeading = heading - (dHeading/2);
 
 //  double fieldX = localY = (correctedForward / dHeading) * 2 * sin(dHeading / 2);
 //  double fieldY = localX = (correctedSide   / dHeading) * 2 * sin(dHeading / 2);
-/*
-localX * cos(avgHeading) - localY * sin(avgHeading);
-*/
+
   double fieldX = (localY * sin(avgHeading)) + (localX * cos(avgHeading));
-  /*
-localY * sin(avgHeading) + localX * cos(avgHeading);
-*/        
+        
   double fieldY = (localY * cos(avgHeading)) - (localX * sin(avgHeading));
  
   // Update position
@@ -158,8 +146,8 @@ void driveToPoint(double goalX, double goalY, bool reverse) {
   }
 
 
-  RightDrive.spin(forward, (drivePower /*- turnPower*/), percent);
-  LeftDrive.spin(forward, (drivePower /*+ turnPower*/), percent);
+  RightDrive.spin(forward, (drivePower /*- turnPower), percent);
+  LeftDrive.spin(forward, (drivePower /*+ turnPower), percent);
 
   
   wait(15, msec);
@@ -167,10 +155,7 @@ void driveToPoint(double goalX, double goalY, bool reverse) {
   RemoteControlCodeEnabled = true;
 }
 
-/*
-void driveToPose(double goalX, double goalY, double goalHeading, bool reverse) {
-  */
-//}
+
 
 void lookAtPoint(double goalX, double goalY, bool reverse) {
 RemoteControlCodeEnabled = false;
@@ -216,4 +201,4 @@ void setPos(double x, double y, double heading ){
   strafeWheel.setPosition(0, degrees);
   forwardWheel.setPosition(0,degrees);
 }
-
+*/

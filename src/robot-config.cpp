@@ -51,7 +51,7 @@ void vexcodeInit( void ) {
 int Controlle() {
   bool pnum1 = false;
 
-  while(1) {
+  
     if(RemoteControlCodeEnabled){
 
     
@@ -110,6 +110,7 @@ int Controlle() {
       }
 
         }
-         wait(20, msec);
+        return 0;
       }
-  }
+    
+  

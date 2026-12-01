@@ -1,7 +1,7 @@
 #include "vex.h"
 #include "autons.h"
 
-
+/*
 float screen = 0;
 bool randint = false;
 int randomInt = 0;
@@ -608,34 +608,34 @@ snprintf(buffer, 50, "%.2f", rightMotorB.temperature(percent));
   //tuning PID screen
   Brain.Screen.drawImageFromFile("grad100.png", 0, 0);
         char buffer[50];
-      snprintf(buffer, 50, "%.6f", drive_kP);
+     // snprintf(buffer, 50, "%.6f", drive_kP);
       const char* c = buffer;
       
   drawButton(115, 20, 90, 40, black, white, 2, c, 3, mono20,false); 
       drawButton(20, 20, 94, 40, black, white, 2, "Drive kP", 3, mono20,false);
-      snprintf(buffer, 50, "%.6f", drive_kI);
+    //  snprintf(buffer, 50, "%.6f", drive_kI);
       const char* d = buffer;
 
       drawButton(115, 83, 90, 40, black, white, 2, d, 3, mono20,false); 
       drawButton(20, 83, 94, 40, black, white, 2, "Drive kI", 3, mono20,false);
-      snprintf(buffer, 50, "%.6f", drive_kD);
+    //  snprintf(buffer, 50, "%.6f", drive_kD);
       const char* e = buffer;
 
       drawButton(115, 146, 90, 40, black, white, 2, e, 3, mono20,false); 
       drawButton(20, 146, 94, 40, black, white, 2, "Drive kD", 3, mono20,false);
 
 
-           snprintf(buffer, 50, "%.6f", turn_kP);
+      //     snprintf(buffer, 50, "%.6f", turn_kP);
       const char* f = buffer;
       
   drawButton(315, 20, 90, 40, black, white, 2, f, 3, mono20,false); 
       drawButton(220, 20, 94, 40, black, white, 2, "Turn kP", 3, mono20,false);
-      snprintf(buffer, 50, "%.6f", turn_kI);
+   //   snprintf(buffer, 50, "%.6f", turn_kI);
       const char* g = buffer;
 
       drawButton(315, 83, 90, 40, black, white, 2, g, 3, mono20,false); 
       drawButton(220, 83, 94, 40, black, white, 2, "Turn kI", 3, mono20,false);
-      snprintf(buffer, 50, "%.6f", turn_kD);
+    //  snprintf(buffer, 50, "%.6f", turn_kD);
       const char* h = buffer;
 
       drawButton(315, 146, 90, 40, black, white, 2, h, 3, mono20,false); 
@@ -649,7 +649,7 @@ snprintf(buffer, 50, "%.2f", rightMotorB.temperature(percent));
  Brain.Screen.print(screenNumber);
  
  }
- */
+ 
   if(screenNumber != screen) {
     good = false;
     //this checks if a button was pressed, when the screen is redrawn
@@ -711,3 +711,4 @@ int wow = 0;
   const char* splash = defaultSplash[randomInt];
   return splash;
 }
+*/

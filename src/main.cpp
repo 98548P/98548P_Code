@@ -45,7 +45,7 @@ int Brain_precision = 0, Console_precision = 0, Controller1_precision = 0;
 
 
 void onevent_Brain_screen_pressed_0() {
-  enterScreen(screen);
+ // enterScreen(screen);
 }
 
 
@@ -158,6 +158,6 @@ int main() {
   randSeed();
   OUTIN.setVelocity(100,percent);
   Cascade.setVelocity(100,percent);
-  task startObom = task(startOdom);
-  enterScreen(0);
+  //task startObom = task(startOdom);
+ // enterScreen(0);
 }        

@@ -18,6 +18,7 @@ extern motor_group RightDrive;
 
 extern inertial InertialSensor;
 
+/*
 // Drive PID. Not tuned!
 extern float drive_kP;
 extern float drive_kI;
@@ -44,3 +45,4 @@ extern float driveDerivative;
 
 extern float inchesToTrackingDegrees(float inches);
 extern void turnHeadingPID(float targetHeading);
+*/
