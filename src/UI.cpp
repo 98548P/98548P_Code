@@ -47,9 +47,12 @@ void enterScreen(float screenNumber) {
       pos = 480;
     }
     
-    Brain.Screen.printAt(pos, 200, true, defSplash());
+    Brain.Screen.printAt(pos, 200, false, defSplash());
+
+    if((Brain.Screen.getStringWidth(defSplash())) >= 480) {
     --pos;
-    
+    --pos;
+    }
 
    // Brain.Screen.print(defSplash());
    Brain.Screen.render();

@@ -162,7 +162,7 @@ void driveToPoint(double goalX, double goalY, bool reverse) {
   LeftDrive.spin(forward, (drivePower /*+ turnPower*/), percent);
 
   
-  wait(15, msec);
+  wait(20, msec);
   }
   RemoteControlCodeEnabled = true;
 }
@@ -188,7 +188,7 @@ RemoteControlCodeEnabled = false;
 
   double turnPower = turnPID(headingErrorDeg);
 
-  if( (fabs(turningError) < 1) && (fabs(turnDerivative) < 0.05)) {
+  if( (fabs(turningError) < 1) && (fabs(turnDerivative) < 0.1)) {
     Drivetrain.stop();
     break;
     return;
@@ -201,7 +201,7 @@ RemoteControlCodeEnabled = false;
   RightDrive.spin(vex::reverse, (turnPower), percent);
   LeftDrive.spin(vex::forward, (turnPower), percent);
 
-wait(15, msec);
+wait(20, msec);
   }
   RemoteControlCodeEnabled = true;
 }

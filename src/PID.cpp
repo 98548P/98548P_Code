@@ -14,9 +14,9 @@ float drive_kP = 0.05;
 float drive_kI = 0.00;
 float drive_kD = 00;
    
-float turn_kP = 0.5535;
-float turn_kI = 0.00851;
-float turn_kD = 2.724;
+float turn_kP = 0.38;
+float turn_kI = 0.0035;
+float turn_kD = 0.00;
 
 float prevDriveError = 0;
 float driveIntegral = 0;
@@ -56,8 +56,8 @@ double drivePID(float input)
 
   driveIntegral += error;
 
-  if (driveIntegral > 50) driveIntegral = 50;
-  if (driveIntegral < -50) driveIntegral = -50;
+  if (driveIntegral > 100) driveIntegral = 100;
+  if (driveIntegral < -100) driveIntegral = -100;
 
   driveDerivative = (error - prevDriveError);
   prevDriveError = error;
@@ -81,8 +81,8 @@ double turnPID(float turnAngle) {
 
   turnIntegral += turningError;
 
-  if (turnIntegral > 50) turnIntegral = 50;
-  if (turnIntegral < -50) turnIntegral = -50;
+  if (turnIntegral > 100) turnIntegral = 100;
+  if (turnIntegral < -100) turnIntegral = -100;
 
   turnDerivative = (turningError - turnPrevError);
   turnPrevError = turningError;
