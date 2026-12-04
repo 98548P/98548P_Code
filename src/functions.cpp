@@ -30,6 +30,15 @@ void randSeed() {
         srand((Brain.Timer.time(msec)));      
 }
 
+float signNumber(float qwerty) {
+    float ytrewq;
+    if (qwerty < 0) ytrewq = -1;
+    else if (qwerty > 0) ytrewq = 1;
+    else ytrewq = 0;
+    return ytrewq;
+}
+
+
 /*
 double calculatePI(double n) {
     double pi = 3.0;

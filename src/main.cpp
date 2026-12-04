@@ -68,7 +68,7 @@ void onevent_Controller1ButtonY_pressed_0() {
 }
 
 void onevent_Controller1ButtonX_pressed_0() {
- lookAtPoint(0,30,true);
+ driveToPoint(0,30,false);
 
 }
 

@@ -157,9 +157,13 @@ void driveToPoint(double goalX, double goalY, bool reverse) {
     return;
   }
 
-
-  RightDrive.spin(forward, (drivePower /*- turnPower*/), percent);
-  LeftDrive.spin(forward, (drivePower /*+ turnPower*/), percent);
+  //   char buffer[50];
+   //snprintf(buffer, 50, "%.4f", prevDriveError);
+     // const char* e = buffer;
+  //drawButton(0, 0, 480, 272, black, white, 3, e, 0, mono60, false);
+  
+  RightDrive.spin(forward, (drivePower - turnPower), percent);
+  LeftDrive.spin(forward, (drivePower + turnPower), percent);
 
   
   wait(20, msec);
@@ -188,16 +192,13 @@ RemoteControlCodeEnabled = false;
 
   double turnPower = turnPID(headingErrorDeg);
 
-  if( (fabs(turningError) < 1) && (fabs(turnDerivative) < 0.1)) {
+  if( (fabs(turningError) <= 1) && (fabs(turnDerivative) < 0.1)) {
     Drivetrain.stop();
     break;
     return;
   }
 
-     char buffer[50];
-   snprintf(buffer, 50, "%.4f", turningError);
-      const char* e = buffer;
-  drawButton(0, 0, 480, 272, black, white, 3, e, 0, mono60, false);
+  
   RightDrive.spin(vex::reverse, (turnPower), percent);
   LeftDrive.spin(vex::forward, (turnPower), percent);
 

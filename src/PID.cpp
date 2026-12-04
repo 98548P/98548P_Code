@@ -11,16 +11,18 @@ motor_group RightDrive(rightA, rightB);
 inertial InertialSensor(PORT7);
 
 float drive_kP = 0.05;
-float drive_kI = 0.00;
-float drive_kD = 00;
+float drive_kI = 0.006;
+float drive_kD = 0.01;
    
-float turn_kP = 0.38;
-float turn_kI = 0.0035;
+float turn_kP = 0.39;
+float turn_kI = 0.0040;
 float turn_kD = 0.00;
 
 float prevDriveError = 0;
 float driveIntegral = 0;
 float driveDerivative = 0.0;
+int uppies = 0;
+float krisdeltaruneistheroaringknight;
 float turningError = 0;
 float turnIntegral = 0;
 float turnDerivative = 0;
@@ -41,6 +43,23 @@ float turnError(float target, float current) {
   return error;
 }
 
+float slew(float power, float prevPower, float error, float distance) {
+  float bigdaddyvariable;
+  if (power > prevPower + 1 && std::round(error) == distance) bigdaddyvariable = prevDriveError + 1;
+  else if (power < prevPower - 1 && std::round(error) == distance) bigdaddyvariable = prevDriveError - 1;
+  else bigdaddyvariable = power;
+
+
+
+
+
+  /*
+  if (fabs(prevPower - power) > 5 ) bigdaddyvariable = prevPower + (5 * signNumber(power));
+  else bigdaddyvariable = power;
+  */
+  return bigdaddyvariable;
+}
+
 const float trackingWheelDiameter = 2.75; // inches
 
 float inchesToTrackingDegrees(float inches) {
@@ -51,8 +70,13 @@ float inchesToTrackingDegrees(float inches) {
 
 double drivePID(float input)
 {
+  if (uppies == 0) {
+  uppies++;
+  krisdeltaruneistheroaringknight = input;
+  }
   float error = input;
   float power;
+  float prevPower;
 
   driveIntegral += error;
 
@@ -62,7 +86,8 @@ double drivePID(float input)
   driveDerivative = (error - prevDriveError);
   prevDriveError = error;
 
-  power = (error*drive_kP) + (driveIntegral*drive_kI) + (driveDerivative*drive_kD);
+  power = slew((error*drive_kP) + (driveIntegral*drive_kI) + (driveDerivative*drive_kD), prevPower, input, krisdeltaruneistheroaringknight);
+  prevPower = power;
 
   if (power > 100) power = 100;
   if (power < -100) power = -100;
@@ -137,3 +162,79 @@ void turnToHeading(float targetHeading) {
   }
   Drivetrain.stop(brake);
 }
+
+
+void PIDturn(double goal) {
+RemoteControlCodeEnabled = false;
+  resetPID();
+  double headingError;
+
+  while(1){
+
+  headingError = turnError(goal, InertialSensor.heading(degrees));
+
+
+  double turnPower = turnPID(headingError);
+
+  if( (fabs(turningError) <= 1) && (fabs(turnDerivative) < 0.1)) {
+    Drivetrain.stop();
+    break;
+    return;
+  }
+
+  
+  RightDrive.spin(vex::reverse, (turnPower), percent);
+  LeftDrive.spin(vex::forward, (turnPower), percent);
+
+wait(20, msec);
+  }
+  RemoteControlCodeEnabled = true;
+}
+
+void driveToPoint(double goal) {
+  resetPID();
+  RemoteControlCodeEnabled = false;
+  resetPID();
+  double absoluteHeading = InertialSensor.heading(degrees);
+  double absoluteWheel = forwardWheel.position(deg);
+  double headingError;
+  
+
+
+
+
+  while(1){
+
+    double d = inchesToTrackingDegrees(goal - forwardWheel.position(deg));
+
+    
+    headingError = absoluteHeading - InertialSensor.heading(degrees);
+
+    while (headingError > 180) headingError -= 360;
+    while (headingError < -180) headingError += 360;
+
+    
+
+
+
+
+  
+
+  double drivePower = drivePID(d);
+  double turnPower = turnPID(headingError);
+
+  if( (fabs(prevDriveError) < 0.5) && (fabs(driveDerivative) < 0.5)){
+    LeftDrive.stop();
+    RightDrive.stop();
+    break;
+    return;
+  }
+
+  RightDrive.spin(forward, (drivePower - turnPower), percent);
+  LeftDrive.spin(forward, (drivePower + turnPower), percent);
+
+  wait(20, msec);
+  }
+  RemoteControlCodeEnabled = true;
+}
+

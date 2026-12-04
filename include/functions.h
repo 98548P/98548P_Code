@@ -12,3 +12,4 @@ extern void randSeed();
 extern double calculatePI(double n);
 extern void PIcount();
 extern double factorial(int n);
+extern float signNumber(float qwerty);
