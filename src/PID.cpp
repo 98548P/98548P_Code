@@ -191,7 +191,7 @@ wait(20, msec);
   RemoteControlCodeEnabled = true;
 }
 
-void driveToPoint(double goal) {
+void PIDdrive(double goal) {
   resetPID();
   RemoteControlCodeEnabled = false;
   resetPID();

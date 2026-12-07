@@ -44,3 +44,5 @@ extern float driveDerivative;
 
 extern float inchesToTrackingDegrees(float inches);
 extern void turnHeadingPID(float targetHeading);
+extern void PIDturn(double goal);
+extern void PIDdrive(double goal);
