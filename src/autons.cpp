@@ -60,10 +60,10 @@ Pin_grabber.set(true);
 
 void BlueLeft2 () {
   Pin_grabber.set(true);
-  driveToPoint(0,24,false);
+ // driveToPoint(0,24,false);
   Pin_lifter.set(true);
  // Cascade.spinTo(2.2,rev);
-  driveToPoint(24,24,false);
+//  driveToPoint(24,24,false);
   Pin_grabber.set(false);
 }
 
@@ -76,22 +76,41 @@ void BlueCenter2 () {
 }
 
 void RedCenter1 () {
-  driveToPoint(0,24,true);
+ // driveToPoint(0,24,true);
 
 }
 
 void RedCenter2 () {
-  driveToPoint(0,24,false);
+//  driveToPoint(0,24,false);
 }
 
 void RedRight1 () {
-  setPos(0,-63,0);
+  setPos(0,-64,0);
+  Pin_claw.set(true);
+  Pin_grabber.set(true);
+  Drivetrain.setDriveVelocity(100,percent);
+  lookAtPoint(0,100,true);
 
+
+    Drivetrain.drive(forward);
+    wait(0.5,seconds);
+    Drivetrain.stop();
+    Drivetrain.drive(reverse);
+    wait(0.2,seconds);
+    Drivetrain.stop();
+    Drivetrain.drive(forward);
+    wait(0.5,seconds);
+    Drivetrain.stop();
+
+    driveToPoint(0,-48,true,false);
+    Cascade.spinTo(.8,rev);
+    driveToPoint(-20,-45,true,true);
+    Pin_claw.set(false);
 
 }
 
 void RedRight2 () {
-driveToPoint(0,-24,false);
+//driveToPoint(0,-24,false);
 }
 
 float runAuton() {

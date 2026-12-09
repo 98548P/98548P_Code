@@ -19,7 +19,7 @@ extern int startOdom();
 extern double robotX;
 extern double robotY;
 
-extern void driveToPoint(double goalX, double goalY, bool reverse);
+extern void driveToPoint(double goalX, double goalY, bool reverse, bool face);
 //extern void driveToPose(double goalX, double goalY, double goalHeading, bool reverse);
 extern void lookAtPoint(double goalX, double goalY, bool reverse);
 extern void setPos(double x, double y, double heading );

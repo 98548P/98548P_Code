@@ -1,7 +1,7 @@
 #include "vex.h"
 #include "robot-config.h"
 
-rotation forwardWheel(PORT15, false);
+rotation forwardWheel(PORT15, true);
 rotation strafeWheel(PORT5, true);
 
 double robotX = 0;
@@ -11,7 +11,7 @@ double prevSide = 0;
 double prevHeading = 0;
 double robotHeading = 0;
 
-double forwardOffset = 1.25;  // inches
+double forwardOffset = 1.5;  // inches
 double sideOffset = 1;     // inches
 
 
@@ -115,9 +115,10 @@ int startOdom(){
   return 0;
 }
 
-void driveToPoint(double goalX, double goalY, bool reverse) {
+void driveToPoint(double goalX, double goalY, bool reverse, bool face) {
+  
   resetPID();
-  lookAtPoint(goalX,goalY,reverse);
+  if (face == true) lookAtPoint(goalX,goalY,reverse);
   RemoteControlCodeEnabled = false;
   resetPID();
   double absoluteHeading = robotHeading;
@@ -128,6 +129,7 @@ void driveToPoint(double goalX, double goalY, bool reverse) {
 
   double d = sqrt((dx * dx) + (dy * dy));
   d = inchesToTrackingDegrees(d);
+  if(reverse) d = -d;
   double dtraveled;
   while(1){
 
@@ -142,15 +144,12 @@ void driveToPoint(double goalX, double goalY, bool reverse) {
 
 
   
-  if (reverse == true){
-    dtraveled = dtraveled - (dtraveled * 2);
-  }
-  
+
 
   double drivePower = drivePID(dtraveled);
   double turnPower = turnPID(headingError);
 
-  if( (fabs(prevDriveError) < 0.5) && (fabs(driveDerivative) < 0.5)){
+  if( (fabs(prevDriveError) < 3) && (fabs(driveDerivative) < 1)){
     LeftDrive.stop();
     RightDrive.stop();
     break;
@@ -161,14 +160,13 @@ void driveToPoint(double goalX, double goalY, bool reverse) {
    //snprintf(buffer, 50, "%.4f", prevDriveError);
      // const char* e = buffer;
   //drawButton(0, 0, 480, 272, black, white, 3, e, 0, mono60, false);
-  
-  RightDrive.spin(forward, (drivePower - turnPower), percent);
-  LeftDrive.spin(forward, (drivePower + turnPower), percent);
+
+  RightDrive.spin(forward, (drivePower /*- turnPower*/), percent);
+  LeftDrive.spin(forward, (drivePower /*+ turnPower*/), percent);
 
   
   wait(20, msec);
   }
-  RemoteControlCodeEnabled = true;
 }
 
 /*
@@ -204,7 +202,6 @@ RemoteControlCodeEnabled = false;
 
 wait(20, msec);
   }
-  RemoteControlCodeEnabled = true;
 }
 
 void setPos(double x, double y, double heading ){

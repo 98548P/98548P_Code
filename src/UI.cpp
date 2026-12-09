@@ -596,6 +596,7 @@ snprintf(buffer, 50, "%.2f", rightMotorB.temperature(percent));
     wait(2, seconds);
     drawButton(0, 0, 480, 272, black, white, 3, "DONE", 0, mono60, false);
     wait(0.5, seconds);
+    setPos(0,0,0);
     enterScreen(4);
   } else if (screenNumber == 303) {
   //tuning PID screen
