@@ -105,9 +105,7 @@ int Controlle() {
         Cascade.stop(hold);
       }
 
-      if((Cascade.position(rev) > 2.2 && Cascade.position(rev) < 5.3) && pnum2 == false) {
-        Controller1.rumble("-");
-      }
+
 
         }
          wait(20, msec);

@@ -149,7 +149,7 @@ void driveToPoint(double goalX, double goalY, bool reverse, bool face) {
   double drivePower = drivePID(dtraveled);
   double turnPower = turnPID(headingError);
 
-  if( (fabs(prevDriveError) < 3) && (fabs(driveDerivative) < 1)){
+  if( (fabs(prevDriveError) < 0.5) && (fabs(driveDerivative) < 1)){
     LeftDrive.stop();
     RightDrive.stop();
     break;

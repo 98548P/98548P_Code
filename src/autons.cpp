@@ -91,22 +91,23 @@ void RedRight1 () {
   Drivetrain.setDriveVelocity(100,percent);
   lookAtPoint(0,100,true);
 
-
     Drivetrain.drive(forward);
     wait(0.5,seconds);
     Drivetrain.stop();
     Drivetrain.drive(reverse);
-    wait(0.2,seconds);
+    wait(0.3,seconds);
     Drivetrain.stop();
     Drivetrain.drive(forward);
-    wait(0.5,seconds);
+    wait(0.6,seconds);
     Drivetrain.stop();
 
-    driveToPoint(0,-48,true,false);
-    Cascade.spinTo(.8,rev);
-    driveToPoint(-20,-45,true,true);
+    driveToPoint(robotX,-48,true,false);
+    Cascade.spinTo(1.5,rev);
+    driveToPoint(-19.1,-48,true,true);
+    Cascade.spinTo(0.5,rev);
     Pin_claw.set(false);
-
+    driveToPoint(0,-48,false,false);
+    Cascade.spinTo(0,rev);
 }
 
 void RedRight2 () {

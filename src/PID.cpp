@@ -10,7 +10,7 @@ motor_group RightDrive(rightA, rightB);
 
 inertial InertialSensor(PORT7);
 
-float drive_kP = 0.05;
+float drive_kP = 0.048;
 float drive_kI = 0.006;
 float drive_kD = 0.01;
    
@@ -26,6 +26,7 @@ float krisdeltaruneistheroaringknight;
 float turningError = 0;
 float turnIntegral = 0;
 float turnDerivative = 0;
+float turnPrevError = 0;
 
 void resetMotors() {
   leftA.setPosition(0,degrees);
@@ -45,8 +46,8 @@ float turnError(float target, float current) {
 
 float slew(float power, float prevPower, float error, float distance) {
   float bigdaddyvariable;
-  if (power > prevPower + 1 && std::round(error) == distance) bigdaddyvariable = prevDriveError + 1;
-  else if (power < prevPower - 1 && std::round(error) == distance) bigdaddyvariable = prevDriveError - 1;
+  if (power > prevPower + 100 && std::round(error) == distance) bigdaddyvariable = prevDriveError + 100;
+  else if (power < prevPower - 100 && std::round(error) == distance) bigdaddyvariable = prevDriveError - 100;
   else bigdaddyvariable = power;
 
 
@@ -99,7 +100,7 @@ double drivePID(float input)
 
 
 double turnPID(float turnAngle) {
-  float power, turnPrevError = 0;
+  float power;
 
 
   turningError = turnAngle;
@@ -128,6 +129,7 @@ void resetPID(){
   turnIntegral = 0;
   driveDerivative = 0;
   driveIntegral = 0;
+  turnPrevError = 0;
 }
 
 
